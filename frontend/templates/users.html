@@ -1,0 +1,45 @@
+<div class="page-header">
+    <h1>User Management</h1>
+    <button id="add-user-btn" class="btn btn-primary">Add User</button>
+</div>
+<div class="controls" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+    <input type="search" id="users-search" class="form-control" placeholder="Search by name or email..." style="max-width:320px;">
+    <select id="users-role-filter" class="form-control" style="max-width:180px;">
+        <option value="all">All Roles</option>
+        <option value="admin">Admin</option>
+        <option value="manager">Manager</option>
+        <option value="viewer">Viewer</option>
+    </select>
+</div>
+<div id="users-table-container">
+    <!-- Users data table will be injected here -->
+</div>
+
+<div id="user-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="user-modal-title">Add User</h2>
+            <button id="user-modal-close-btn">&times;</button>
+        </div>
+        <form id="user-form">
+            <input type="hidden" id="user-id">
+            <div class="form-group">
+                <label for="user-name">Name</label>
+                <input type="text" id="user-name" class="form-control" required minlength="2">
+            </div>
+            <div class="form-group">
+                <label for="user-email">Email</label>
+                <input type="email" id="user-email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="user-role">Role</label>
+                <select id="user-role" class="form-control" required>
+                    <option value="viewer">Viewer</option>
+                    <option value="manager">Manager</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button type="submit" id="user-submit-btn" class="btn btn-primary">Save User</button>
+        </form>
+    </div>
+</div>

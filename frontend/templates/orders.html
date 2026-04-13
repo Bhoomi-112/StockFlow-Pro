@@ -1,0 +1,28 @@
+<div class="page-header">
+    <h1>Orders</h1>
+    <button id="place-order-btn" class="btn btn-primary">Place New Order</button>
+</div>
+<div id="orders-table-container">
+    <!-- Orders data table will be injected here -->
+</div>
+
+<!-- Place Order Modal -->
+<div id="order-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Place New Order</h2>
+            <button id="order-modal-close-btn">&times;</button>
+        </div>
+
+        <form id="order-form">
+            <div id="order-items-list"></div>
+
+            <div style="display:flex; gap:0.75rem; margin-top:0.75rem;">
+                <button type="button" id="add-order-item-btn" class="btn">Add Item</button>
+                <button type="submit" id="submit-order-btn" class="btn btn-primary">Submit Order</button>
+            </div>
+
+            <p id="order-total-preview" style="margin-top:0.75rem; opacity:0.85;"></p>
+        </form>
+    </div>
+</div>

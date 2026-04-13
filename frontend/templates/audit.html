@@ -1,0 +1,23 @@
+<div class="page-header">
+    <h1>Audit Log</h1>
+    <p>Tracking all major events in the database.</p>
+</div>
+<div class="kpi-grid" style="margin-bottom:0.9rem;">
+    <div class="kpi-card"><div class="title">Live Events</div><div class="value" id="audit-count">0</div></div>
+    <div class="kpi-card"><div class="title">Seeded Users</div><div class="value">Visible</div></div>
+    <div class="kpi-card"><div class="title">Seeded Orders</div><div class="value">Visible</div></div>
+</div>
+<div class="controls" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+    <input type="search" id="audit-search" class="form-control" placeholder="Search action, table, or user..." style="max-width:320px;">
+    <select id="audit-table-filter" class="form-control" style="max-width:180px;">
+        <option value="all">All Tables</option>
+        <option value="products">Products</option>
+        <option value="inventory">Inventory</option>
+        <option value="orders">Orders</option>
+        <option value="sqlusers">Users</option>
+    </select>
+    <button id="audit-export-btn" class="btn">Export CSV</button>
+</div>
+<div id="audit-log-table-container">
+    <!-- Audit log table will be injected here -->
+</div>

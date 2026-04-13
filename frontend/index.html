@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Pro - Inventory Management</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/styles.css?v=20260414g">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <button id="hamburger-menu" class="hamburger-menu" style="display:none;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <span>StockFlow Pro</span>
+                </div>
+                <div style="font-size:0.72rem; font-weight:500; color:#95a4bd; margin-top:0.2rem; letter-spacing:0.04em; text-transform:uppercase;">Inventory Hub</div>
+            </div>
+            <ul class="sidebar-nav">
+                <li class="nav-item"><a href="#/dashboard" data-link>Dashboard</a></li>
+                <li class="nav-item"><a href="#/products" data-link>Products</a></li>
+                <li class="nav-item"><a href="#/inventory" data-link>Inventory</a></li>
+                <li class="nav-item"><a href="#/orders" data-link>Orders</a></li>
+                <li class="nav-item"><a href="#/reports" data-link>Reports</a></li>
+                <li class="nav-item"><a href="#/audit-log" data-link>Audit Log</a></li>
+                <li class="nav-item"><a href="#/users" data-link>Users</a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="topbar">
+                <button id="theme-toggle" class="btn-theme-toggle" type="button" aria-label="Toggle theme">Light Mode</button>
+                <div id="user-profile" class="user-profile"></div>
+                <button id="logout-btn" style="display:none;">Logout</button>
+            </header>
+            <main id="view"></main>
+        </div>
+    </div>
+
+
+    <div id="toast-container"></div>
+
+    <script>
+        // Hamburger Menu Toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.getElementById('hamburger-menu');
+            const sidebar = document.getElementById('sidebar');
+            const navLinks = document.querySelectorAll('.nav-item a');
+            const themeToggle = document.getElementById('theme-toggle');
+
+            const savedTheme = localStorage.getItem('stockflow-theme') || 'dark';
+            document.body.setAttribute('data-theme', savedTheme);
+            if (themeToggle) {
+                themeToggle.textContent = savedTheme === 'light' ? 'Dark Mode' : 'Light Mode';
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    const currentTheme = document.body.getAttribute('data-theme') || 'dark';
+                    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    document.body.setAttribute('data-theme', nextTheme);
+                    localStorage.setItem('stockflow-theme', nextTheme);
+                    themeToggle.textContent = nextTheme === 'light' ? 'Dark Mode' : 'Light Mode';
+                });
+            }
+
+            if (hamburger && sidebar) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    sidebar.classList.toggle('open');
+                });
+
+                // Close sidebar when clicking on a nav link
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        sidebar.classList.remove('open');
+                    });
+                });
+
+                // Close sidebar when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+                        hamburger.classList.remove('active');
+                        sidebar.classList.remove('open');
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script src="js/app.js?v=20260414g"></script>
+    <script src="js/charts.js?v=20260414g"></script>
+    <script src="js/dashboard.js?v=20260414g"></script>
+    <script src="js/products.js?v=20260414g"></script>
+    <script src="js/inventory.js?v=20260414g"></script>
+    <script src="js/orders.js?v=20260414g"></script>
+    <script src="js/reports.js?v=20260414g"></script>
+    <script src="js/users.js?v=20260414g"></script>
+    <script src="js/audit.js?v=20260414g"></script>
+</body>
+</html>

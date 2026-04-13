@@ -1,0 +1,36 @@
+<div class="page-header">
+    <h1>Inventory Status</h1>
+    <button id="open-restock-modal-btn" class="btn btn-primary">Restock Product</button>
+</div>
+<div class="controls" style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+    <input type="search" id="inventory-search" class="form-control" placeholder="Search by product or SKU..." style="max-width:320px;">
+    <select id="inventory-status-filter" class="form-control" style="max-width:220px;">
+        <option value="all">All Statuses</option>
+        <option value="low_stock">Low Stock</option>
+        <option value="in_stock">In Stock</option>
+    </select>
+</div>
+<div id="inventory-table-container">
+    <!-- Inventory data table will be injected here -->
+</div>
+
+<!-- Restock Modal -->
+<div id="restock-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Restock Product</h2>
+            <button id="restock-modal-close-btn">&times;</button>
+        </div>
+        <form id="restock-form">
+            <div class="form-group">
+                <label for="restock-product">Product</label>
+                <select id="restock-product" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+                <label for="restock-quantity">Quantity</label>
+                <input type="number" id="restock-quantity" class="form-control" min="1" step="1" required>
+            </div>
+            <button type="submit" id="restock-submit-btn" class="btn btn-primary">Restock</button>
+        </form>
+    </div>
+</div>

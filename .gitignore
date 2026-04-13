@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+backend/venv/
+
+# Node / frontend build artifacts
+node_modules/
+dist/
+build/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files (keep template only)
+.env
+.env.*
+backend/.env
+!.env.example
+
+# Runtime/cache
+*.sqlite3
+.coverage
+htmlcov/

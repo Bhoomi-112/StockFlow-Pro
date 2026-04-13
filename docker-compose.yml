@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: stockflow-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_dev
+      MYSQL_DATABASE: ecommerce_inventory
+      MYSQL_USER: stockflow_app
+      MYSQL_PASSWORD: stockflow_password_dev
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./backend/sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: stockflow-backend
+    environment:
+      DB_HOST: mysql
+      DB_USER: stockflow_app
+      DB_PASSWORD: stockflow_password_dev
+      DB_NAME: ecommerce_inventory
+      JWT_SECRET_KEY: dev-secret-key-change-in-production-min-32-chars
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      ENVIRONMENT: development
+      DEBUG: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  frontend:
+    image: node:20-alpine
+    container_name: stockflow-frontend
+    working_dir: /app
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    ports:
+      - "8082:8082"
+    volumes:
+      - ./frontend:/app
+    command: npx serve -l 8082
+
+volumes:
+  mysql_data:

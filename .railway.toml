@@ -1,0 +1,15 @@
+# Railway configuration file for simplified deployments
+
+[build]
+builder = "dockerfile"
+dockerfile = "backend/Dockerfile"
+
+[deploy]
+startCommand = "uvicorn main:app --host 0.0.0.0 --port $PORT"
+healthcheckPath = "/"
+healthcheckTimeout = 100
+
+[env]
+PYTHONUNBUFFERED = "true"
+ENVIRONMENT = "production"
+DEBUG = "false"
